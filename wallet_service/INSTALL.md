@@ -37,17 +37,16 @@ Install PostgreSQL on your system. You can find the installation instructions fo
     ```
 2.  **Create a new user:**
     ```sql
-    CREATE USER user WITH PASSWORD 'password';
+    CREATE USER "user" WITH PASSWORD 'password';
     ```
 3.  **Grant privileges to the user:**
     ```sql
-    GRANT ALL PRIVILEGES ON DATABASE walletdb TO user;
+    GRANT ALL PRIVILEGES ON DATABASE walletdb TO "user";
     ```
 4.  **Set the `DATABASE_URL` environment variable:**
     ```bash
     export DATABASE_URL="postgresql://user:password@localhost/walletdb"
     ```
-    (Replace `localhost` with the address of your PostgreSQL server if it's running on a different machine.)
 
 ## 3. Backend Wallet Service
 
@@ -59,14 +58,15 @@ Install PostgreSQL on your system. You can find the installation instructions fo
     ```
 2.  **Install the dependencies using Poetry:**
     ```bash
-    poetry install
+    poetry install --no-root
     ```
 
 ### Running the Service
 
-1.  **Start the FastAPI application:**
+1.  **Navigate to the root of the project (e.g., `RD-wallet`).**
+2.  **Start the FastAPI application:**
     ```bash
-    poetry run uvicorn main:app --reload
+    poetry run uvicorn wallet_service.main:app --reload
     ```
     The service will be running at `http://127.0.0.1:8000`.
 
